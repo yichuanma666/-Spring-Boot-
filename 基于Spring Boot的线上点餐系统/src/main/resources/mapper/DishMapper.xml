@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineorder.mapper.DishMapper">
+    <resultMap id="BaseResultMap" type="com.onlineorder.entity.Dish">
+        <id column="id" property="id"/>
+        <result column="merchant_id" property="merchantId"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="name" property="name"/>
+        <result column="image" property="image"/>
+        <result column="description" property="description"/>
+        <result column="price" property="price"/>
+        <result column="discount_price" property="discountPrice"/>
+        <result column="stock" property="stock"/>
+        <result column="sales" property="sales"/>
+        <result column="rating" property="rating"/>
+        <result column="is_recommended" property="isRecommended"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM dish WHERE id = #{id}
+    </select>
+
+    <select id="selectByMerchantId" resultMap="BaseResultMap">
+        SELECT * FROM dish WHERE merchant_id = #{merchantId}
+        <if test="status != null">AND status = #{status}</if>
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="selectByCategoryId" resultMap="BaseResultMap">
+        SELECT * FROM dish WHERE category_id = #{categoryId} AND status = 1
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="selectByKeyword" resultMap="BaseResultMap">
+        SELECT * FROM dish
+        WHERE status = 1 AND (name LIKE CONCAT('%', #{keyword}, '%') OR description LIKE CONCAT('%', #{keyword}, '%'))
+        ORDER BY sales DESC
+    </select>
+
+    <select id="selectRecommended" resultMap="BaseResultMap">
+        SELECT * FROM dish WHERE merchant_id = #{merchantId} AND is_recommended = 1 AND status = 1
+        ORDER BY sales DESC LIMIT 10
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO dish (merchant_id, category_id, name, image, description, price, discount_price,
+                          stock, sales, rating, is_recommended, status)
+        VALUES (#{merchantId}, #{categoryId}, #{name}, #{image}, #{description}, #{price}, #{discountPrice},
+                #{stock}, #{sales}, #{rating}, #{isRecommended}, #{status})
+    </insert>
+
+    <update id="update">
+        UPDATE dish
+        <set>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="image != null">image = #{image},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="discountPrice != null">discount_price = #{discountPrice},</if>
+            <if test="stock != null">stock = #{stock},</if>
+            <if test="isRecommended != null">is_recommended = #{isRecommended},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateStock">
+        UPDATE dish SET stock = stock - #{quantity} WHERE id = #{id}
+    </update>
+
+    <update id="updateSales">
+        UPDATE dish SET sales = sales + #{quantity} WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM dish WHERE id = #{id}
+    </delete>
+</mapper>

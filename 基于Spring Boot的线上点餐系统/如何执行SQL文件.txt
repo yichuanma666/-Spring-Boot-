@@ -1,0 +1,101 @@
+===============================================
+如何执行SQL文件 - 详细步骤
+===============================================
+
+最简单的方法（推荐）：
+-----------------------
+
+1. 打开 MySQL Workbench（如果没有，可以用Navicat、phpMyAdmin等）
+   
+2. 连接到MySQL服务器：
+   - Host: localhost
+   - Port: 3306
+   - Username: root
+   - Password: 你的MySQL密码
+
+3. 打开SQL文件：
+   方法A：在MySQL Workbench中
+   - 点击菜单：File -> Open SQL Script
+   - 选择：数据库初始化.sql（这是包含所有SQL的完整文件）
+   
+   方法B：直接用文本编辑器打开
+   - 用记事本或Notepad++打开 "数据库初始化.sql" 文件
+   - 全选（Ctrl+A）复制所有内容（Ctrl+C）
+
+4. 在MySQL客户端中执行：
+   - 粘贴SQL内容到查询窗口
+   - 点击执行按钮（⚡图标）或按 Ctrl+Enter
+   - 等待执行完成
+
+5. 验证：
+   执行以下SQL检查表是否创建成功：
+   USE online_order;
+   SHOW TABLES;
+   
+   应该看到以下表：
+   - user
+   - merchant
+   - admin
+   - dish_category
+   - dish
+   - address
+   - order
+   - order_item
+   - review
+
+===============================================
+如果还是不会，按以下步骤操作：
+===============================================
+
+步骤1：找到"数据库初始化.sql"文件
+  位置：项目根目录下
+
+步骤2：用记事本打开这个文件
+  右键 -> 打开方式 -> 记事本
+
+步骤3：全选并复制所有内容
+  Ctrl+A（全选）
+  Ctrl+C（复制）
+
+步骤4：打开MySQL客户端
+  - MySQL Workbench
+  - Navicat for MySQL
+  - phpMyAdmin（如果在浏览器中使用）
+  - 或者任何MySQL图形化管理工具
+
+步骤5：连接到MySQL
+  输入用户名：root
+  输入密码：你的MySQL密码
+
+步骤6：新建查询窗口或SQL编辑器
+  点击"新建查询"或类似的按钮
+
+步骤7：粘贴SQL内容
+  Ctrl+V（粘贴）
+
+步骤8：执行SQL
+  点击"执行"按钮或按Ctrl+Enter
+
+步骤9：查看结果
+  应该看到"Query OK"或类似的成功消息
+
+===============================================
+常见问题：
+===============================================
+
+Q: 找不到MySQL Workbench？
+A: 可以使用Navicat、phpMyAdmin、HeidiSQL等任何MySQL管理工具
+
+Q: 提示权限错误？
+A: 确保使用root用户或有CREATE DATABASE权限的用户
+
+Q: 提示表已存在？
+A: 如果表已存在，可以删除数据库重新创建：
+   DROP DATABASE IF EXISTS online_order;
+   然后重新执行SQL脚本
+
+Q: 执行时出错？
+A: 检查MySQL版本是否支持（需要MySQL 5.7+或8.0+）
+   检查字符集设置是否正确
+
+===============================================

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.onlineorder.mapper.MerchantMapper">
+    <resultMap id="BaseResultMap" type="com.onlineorder.entity.Merchant">
+        <id column="id" property="id"/>
+        <result column="phone" property="phone"/>
+        <result column="password" property="password"/>
+        <result column="name" property="name"/>
+        <result column="logo" property="logo"/>
+        <result column="description" property="description"/>
+        <result column="address" property="address"/>
+        <result column="delivery_range" property="deliveryRange"/>
+        <result column="delivery_fee" property="deliveryFee"/>
+        <result column="min_order_price" property="minOrderPrice"/>
+        <result column="open_time" property="openTime"/>
+        <result column="close_time" property="closeTime"/>
+        <result column="status" property="status"/>
+        <result column="announcement" property="announcement"/>
+        <result column="rating" property="rating"/>
+        <result column="sales_count" property="salesCount"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="selectByPhone" resultMap="BaseResultMap">
+        SELECT * FROM merchant WHERE phone = #{phone}
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM merchant WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM merchant
+        <where>
+            <if test="status != null">status = #{status}</if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO merchant (phone, password, name, logo, description, address, delivery_range,
+                              delivery_fee, min_order_price, open_time, close_time, status, announcement)
+        VALUES (#{phone}, #{password}, #{name}, #{logo}, #{description}, #{address}, #{deliveryRange},
+                #{deliveryFee}, #{minOrderPrice}, #{openTime}, #{closeTime}, #{status}, #{announcement})
+    </insert>
+
+    <update id="update">
+        UPDATE merchant
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="logo != null">logo = #{logo},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="deliveryRange != null">delivery_range = #{deliveryRange},</if>
+            <if test="deliveryFee != null">delivery_fee = #{deliveryFee},</if>
+            <if test="minOrderPrice != null">min_order_price = #{minOrderPrice},</if>
+            <if test="openTime != null">open_time = #{openTime},</if>
+            <if test="closeTime != null">close_time = #{closeTime},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="announcement != null">announcement = #{announcement},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE merchant SET status = #{status} WHERE id = #{id}
+    </update>
+</mapper>

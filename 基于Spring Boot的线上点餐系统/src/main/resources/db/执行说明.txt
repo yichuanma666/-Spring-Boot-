@@ -1,0 +1,43 @@
+数据库脚本执行方法
+==================
+
+方法1：使用MySQL Workbench（最简单）
+------------------------------------
+1. 打开MySQL Workbench
+2. 连接到localhost (root用户)
+3. 点击菜单：File -> Open SQL Script
+4. 选择 schema.sql 文件
+5. 点击执行按钮（闪电图标）或按 Ctrl+Enter
+6. 重复步骤3-5执行 data.sql
+
+方法2：使用Navicat
+------------------
+1. 连接到MySQL服务器
+2. 右键数据库 -> 运行SQL文件
+3. 选择 schema.sql
+4. 点击开始
+5. 重复执行 data.sql
+
+方法3：命令行执行
+----------------
+找到MySQL安装目录的bin文件夹，通常在：
+C:\Program Files\MySQL\MySQL Server 8.0\bin
+
+然后执行：
+mysql.exe -u root -p < schema.sql的完整路径
+mysql.exe -u root -p < data.sql的完整路径
+
+方法4：在MySQL命令行中执行
+--------------------------
+1. 登录MySQL：
+   mysql -u root -p
+
+2. 在MySQL中执行：
+   source 文件完整路径/schema.sql;
+   source 文件完整路径/data.sql;
+
+注意：路径中使用正斜杠 / 或双反斜杠 \\
+
+当前SQL文件位置：
+schema.sql: src/main/resources/db/schema.sql
+data.sql: src/main/resources/db/data.sql
